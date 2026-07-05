@@ -139,7 +139,7 @@ function CategoryPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
-              {products.map((p, i) => (
+              {products.map((p: import("@/lib/categories").Product, i: number) => (
                 <ProductCard key={p.id} product={p} index={i} />
               ))}
             </div>
