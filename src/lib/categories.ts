@@ -120,3 +120,17 @@ export function getProducts(slug: string): Product[] {
     } as Product & { _tile: string };
   });
 }
+
+export function getProduct(slug: string, id: string): { product: Product; category: Category } | undefined {
+  const cat = getCategory(slug);
+  if (!cat) return undefined;
+  const products = getProducts(slug);
+  const product = products.find((p) => p.id === id);
+  if (!product) return undefined;
+  return { product, category: cat };
+}
+
+export function getSimilarProducts(slug: string, excludeId: string, limit = 6): Product[] {
+  return getProducts(slug).filter((p) => p.id !== excludeId).slice(0, limit);
+}
+

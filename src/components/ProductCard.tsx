@@ -1,4 +1,5 @@
 import { Star, ShoppingCart } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import type { Product } from "@/lib/categories";
 
 const tiles = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
@@ -19,9 +20,18 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
       ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
       : 0;
 
+  // product.id format: `${slug}-${index}` — slug may contain dashes
+  const lastDash = product.id.lastIndexOf("-");
+  const slug = product.id.slice(0, lastDash);
+  const pid = product.id.slice(lastDash + 1);
+
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-black/5 transition-all hover:shadow-lg hover:ring-primary/20">
-      <div className="relative aspect-square overflow-hidden bg-muted">
+      <Link
+        to="/product/$slug/$id"
+        params={{ slug, id: pid }}
+        className="relative block aspect-square overflow-hidden bg-muted"
+      >
         <img
           src={product.image}
           alt={product.name}
@@ -39,12 +49,16 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
             -{discount}%
           </span>
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col p-3">
-        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
+        <Link
+          to="/product/$slug/$id"
+          params={{ slug, id: pid }}
+          className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-foreground group-hover:text-primary"
+        >
           {product.name}
-        </h3>
+        </Link>
 
         <div className="mt-1.5 flex items-center gap-1.5 text-xs">
           <span className="inline-flex items-center gap-0.5 rounded bg-primary/10 px-1.5 py-0.5 font-semibold text-primary">
