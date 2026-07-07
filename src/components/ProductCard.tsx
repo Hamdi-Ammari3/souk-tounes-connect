@@ -20,9 +20,18 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
       ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
       : 0;
 
+  // product.id format: `${slug}-${index}` — slug may contain dashes
+  const lastDash = product.id.lastIndexOf("-");
+  const slug = product.id.slice(0, lastDash);
+  const pid = product.id.slice(lastDash + 1);
+
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-black/5 transition-all hover:shadow-lg hover:ring-primary/20">
-      <div className="relative aspect-square overflow-hidden bg-muted">
+      <Link
+        to="/product/$slug/$id"
+        params={{ slug, id: pid }}
+        className="relative block aspect-square overflow-hidden bg-muted"
+      >
         <img
           src={product.image}
           alt={product.name}
