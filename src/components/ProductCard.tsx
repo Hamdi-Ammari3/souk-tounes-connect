@@ -49,12 +49,16 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
             -{discount}%
           </span>
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col p-3">
-        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
+        <Link
+          to="/product/$slug/$id"
+          params={{ slug, id: pid }}
+          className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-foreground group-hover:text-primary"
+        >
           {product.name}
-        </h3>
+        </Link>
 
         <div className="mt-1.5 flex items-center gap-1.5 text-xs">
           <span className="inline-flex items-center gap-0.5 rounded bg-primary/10 px-1.5 py-0.5 font-semibold text-primary">
