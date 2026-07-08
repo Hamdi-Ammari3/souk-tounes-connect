@@ -346,8 +346,9 @@ function ProductPage() {
 
               {/* Store card */}
               <Link
-                to="/category/$slug"
-                params={{ slug: category.slug }}
+                to="/store/$slug"
+                params={{ slug: sellerSlug(product.seller) }}
+
                 className="group block rounded-xl bg-white p-4 ring-1 ring-black/5 transition hover:ring-primary/30"
               >
                 <div className="flex items-center gap-3">
