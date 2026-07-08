@@ -1,6 +1,7 @@
 import { Star, ShoppingCart } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import type { Product } from "@/lib/categories";
+import { sellerSlug, type Product } from "@/lib/categories";
+
 
 const tiles = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
 
