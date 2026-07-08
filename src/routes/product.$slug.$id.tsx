@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, Link, useNavigate } from "@tanstack/react-router";
 import {
   ChevronRight,
   Star,
@@ -19,7 +19,7 @@ import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { getProduct, getSimilarProducts, sellerSlug, type Product } from "@/lib/categories";
 import { addToCart } from "@/lib/cart";
-import { useNavigate } from "@tanstack/react-router";
+
 
 export const Route = createFileRoute("/product/$slug/$id")({
   loader: ({ params }) => {
