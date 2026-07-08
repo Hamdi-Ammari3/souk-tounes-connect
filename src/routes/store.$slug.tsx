@@ -284,7 +284,7 @@ function StorePage() {
                     <span>Tous les produits</span>
                     <span className="text-xs text-muted-foreground">{store.productCount}</span>
                   </button>
-                  {store.categories.map((c) => (
+                  {store.categories.map((c: { slug: string; name: string; count: number }) => (
                     <button
                       key={c.slug}
                       onClick={() => setActiveCat(c.slug)}
