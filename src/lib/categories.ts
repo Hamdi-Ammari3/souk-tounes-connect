@@ -134,3 +134,94 @@ export function getSimilarProducts(slug: string, excludeId: string, limit = 6): 
   return getProducts(slug).filter((p) => p.id !== excludeId).slice(0, limit);
 }
 
+// ============= Store helpers =============
+export type Store = {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  city: string;
+  founded: number;
+  rating: number;
+  reviews: number;
+  followers: number;
+  responseRate: number;
+  phone: string;
+  whatsapp: string;
+  productCount: number;
+  products: Product[];
+  categories: { slug: string; name: string; count: number }[];
+};
+
+export function sellerSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+const sellerTaglines: Record<string, string> = {
+  ElectroPro: "Spécialiste high-tech & électronique",
+  TunisMode: "Boutique mode tendance en Tunisie",
+  MaisonPlus: "Tout pour la maison et la cuisine",
+  StoreTN: "Vendeur multi-catégories de confiance",
+  MarketPro: "Sélection premium au meilleur prix",
+  "BestDeal TN": "Les meilleures offres, chaque jour",
+  TopVendeur: "Vendeur top classé T-Shop",
+  PremiumStore: "Produits premium et service haut de gamme",
+};
+
+const cities = ["Tunis", "Sfax", "Sousse", "Ariana", "Nabeul", "Bizerte", "Monastir", "Gabès"];
+
+export function getStore(slug: string): Store | undefined {
+  const sellerName = sellers.find((s) => sellerSlug(s) === slug);
+  if (!sellerName) return undefined;
+
+  // Aggregate all products by this seller across categories
+  const all: Product[] = [];
+  const catCounts = new Map<string, { name: string; count: number }>();
+  for (const cat of categories) {
+    const prods = getProducts(cat.slug);
+    for (const p of prods) {
+      if (p.seller === sellerName) {
+        all.push(p);
+        const cur = catCounts.get(cat.slug);
+        if (cur) cur.count += 1;
+        else catCounts.set(cat.slug, { name: cat.name, count: 1 });
+      }
+    }
+  }
+
+  const rand = mulberry32(hashSeed(sellerName));
+  const rating = Math.round((4.3 + rand() * 0.6) * 10) / 10;
+  const reviews = Math.floor(500 + rand() * 8500);
+  const followers = Math.floor(300 + rand() * 15000);
+  const responseRate = Math.floor(88 + rand() * 12);
+  const founded = 2015 + Math.floor(rand() * 9);
+  const city = cities[Math.floor(rand() * cities.length)];
+  const phoneNum = `${20 + Math.floor(rand() * 80)} ${100 + Math.floor(rand() * 900)} ${100 + Math.floor(rand() * 900)}`;
+  const phone = `+216 ${phoneNum}`;
+  const whatsapp = `216${phoneNum.replace(/\s/g, "")}`;
+
+  return {
+    slug,
+    name: sellerName,
+    tagline: sellerTaglines[sellerName] ?? "Vendeur T-Shop",
+    description: `${sellerName} est un vendeur de confiance sur T-Shop, basé à ${city}. Depuis ${founded}, nous proposons une large sélection de produits soigneusement choisis, avec un service client réactif et une livraison rapide dans toute la Tunisie. Nous privilégions la qualité, le juste prix et la satisfaction de nos clients.`,
+    city,
+    founded,
+    rating,
+    reviews,
+    followers,
+    responseRate,
+    phone,
+    whatsapp,
+    productCount: all.length,
+    products: all,
+    categories: Array.from(catCounts.entries()).map(([slug, v]) => ({ slug, name: v.name, count: v.count })),
+  };
+}
+
+
