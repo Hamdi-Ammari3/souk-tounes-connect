@@ -1,5 +1,6 @@
 import { Star, ShoppingCart } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { addToCart } from "@/lib/cart";
 import { sellerSlug, type Product } from "@/lib/categories";
 
 
@@ -86,6 +87,11 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           </div>
           <button
             aria-label="Ajouter au panier"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              addToCart(slug, product.id, 1);
+            }}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-transform hover:scale-105 hover:bg-primary/90"
           >
             <ShoppingCart className="h-4 w-4" />
