@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Search, Bell, ShoppingCart, User, Menu } from "lucide-react";
+import { useCartCount } from "@/lib/cart";
 
 export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
+  const { count, hydrated } = useCartCount();
   return (
     <header className="sticky top-0 z-50 w-full bg-secondary text-secondary-foreground shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:gap-5">
@@ -54,15 +56,18 @@ export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
             <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-primary ring-2 ring-secondary" />
           </button>
 
-          <button
+          <Link
+            to="/cart"
             aria-label="Panier"
             className="relative flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10"
           >
             <ShoppingCart className="h-5 w-5" />
-            <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-              3
-            </span>
-          </button>
+            {hydrated && count > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                {count > 99 ? "99+" : count}
+              </span>
+            )}
+          </Link>
 
           {!isLoggedIn && (
             <button
