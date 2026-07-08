@@ -102,10 +102,11 @@ function StorePage() {
 
   const initials = store.name
     .split(/\s+/)
-    .map((w) => w[0])
+    .map((w: string) => w[0])
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
 
   return (
     <div className="min-h-screen bg-muted/30">
