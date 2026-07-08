@@ -17,7 +17,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
-import { getProduct, getSimilarProducts, type Product } from "@/lib/categories";
+import { getProduct, getSimilarProducts, sellerSlug, type Product } from "@/lib/categories";
 
 export const Route = createFileRoute("/product/$slug/$id")({
   loader: ({ params }) => {
