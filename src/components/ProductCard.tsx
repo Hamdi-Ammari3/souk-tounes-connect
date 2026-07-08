@@ -93,8 +93,17 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
         </div>
 
         <p className="mt-2 truncate text-[11px] text-muted-foreground">
-          Vendu par <span className="font-medium text-foreground">{product.seller}</span>
+          Vendu par{" "}
+          <Link
+            to="/store/$slug"
+            params={{ slug: sellerSlug(product.seller) }}
+            onClick={(e) => e.stopPropagation()}
+            className="font-medium text-foreground hover:text-primary hover:underline"
+          >
+            {product.seller}
+          </Link>
         </p>
+
       </div>
     </article>
   );
