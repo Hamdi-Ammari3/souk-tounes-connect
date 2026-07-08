@@ -18,6 +18,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { getProduct, getSimilarProducts, sellerSlug, type Product } from "@/lib/categories";
+import { addToCart } from "@/lib/cart";
+import { useNavigate } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/product/$slug/$id")({
   loader: ({ params }) => {
@@ -86,10 +88,17 @@ function formatPrice(v: number) {
 
 function ProductPage() {
   const { product, category, similar } = Route.useLoaderData();
+  const navigate = useNavigate();
   const [activeTile, setActiveTile] = useState(0);
   const [color, setColor] = useState(colorVariants[0]);
   const [size, setSize] = useState(sizeVariants[1]);
   const [qty, setQty] = useState(1);
+
+  const handleAdd = () => addToCart(category.slug, product.id, qty);
+  const handleBuyNow = () => {
+    addToCart(category.slug, product.id, qty);
+    navigate({ to: "/cart" });
+  };
 
   const stock = 20 + (product.bought % 80);
   const discount =
@@ -310,11 +319,17 @@ function ProductPage() {
                 </div>
 
                 <div className="mt-4 space-y-2">
-                  <button className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90">
+                  <button
+                    onClick={handleAdd}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90"
+                  >
                     <ShoppingCart className="h-4 w-4" />
                     Ajouter au panier
                   </button>
-                  <button className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-black/85">
+                  <button
+                    onClick={handleBuyNow}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-black/85"
+                  >
                     <Zap className="h-4 w-4" />
                     Acheter maintenant
                   </button>
