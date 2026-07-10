@@ -42,10 +42,10 @@ export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
               A
             </button>
           ) : (
-            <button className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+            <Link to="/auth" className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
               <User className="h-4 w-4" />
               Connexion
-            </button>
+            </Link>
           )}
 
           <button
