@@ -70,12 +70,13 @@ export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
           </Link>
 
           {!isLoggedIn && (
-            <button
+            <Link
+              to="/auth"
               aria-label="Connexion"
               className="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10 md:hidden"
             >
               <User className="h-5 w-5" />
-            </button>
+            </Link>
           )}
         </div>
       </div>
