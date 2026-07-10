@@ -42,10 +42,10 @@ export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
               A
             </button>
           ) : (
-            <button className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+            <Link to="/auth" className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
               <User className="h-4 w-4" />
               Connexion
-            </button>
+            </Link>
           )}
 
           <button
@@ -70,12 +70,13 @@ export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
           </Link>
 
           {!isLoggedIn && (
-            <button
+            <Link
+              to="/auth"
               aria-label="Connexion"
               className="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10 md:hidden"
             >
               <User className="h-5 w-5" />
-            </button>
+            </Link>
           )}
         </div>
       </div>
