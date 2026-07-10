@@ -165,13 +165,19 @@ function CartPage() {
                   </div>
                   <p className="mt-1 text-right text-xs text-muted-foreground">TVA incluse</p>
 
-                  <button className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90">
+                  <Link
+                    to="/checkout"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90"
+                  >
                     <ShoppingCart className="h-4 w-4" />
                     Passer la commande
-                  </button>
-                  <button className="mt-2 inline-flex w-full items-center justify-center rounded-lg bg-black px-4 py-2.5 text-sm font-bold text-white transition hover:bg-black/85">
+                  </Link>
+                  <Link
+                    to="/checkout"
+                    className="mt-2 inline-flex w-full items-center justify-center rounded-lg bg-black px-4 py-2.5 text-sm font-bold text-white transition hover:bg-black/85"
+                  >
                     Paiement à la livraison
-                  </button>
+                  </Link>
                 </div>
 
                 <div className="rounded-xl bg-white p-4 ring-1 ring-black/5">
