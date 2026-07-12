@@ -25,13 +25,19 @@ export function SellerCTA() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <button className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105">
+              <Link
+                to="/sell"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+              >
                 Créer ma boutique
                 <ArrowRight className="h-4 w-4" />
-              </button>
-              <button className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+              </Link>
+              <Link
+                to="/sell"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
                 En savoir plus
-              </button>
+              </Link>
             </div>
           </div>
 
