@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Search, Bell, ShoppingCart, User, Menu } from "lucide-react";
+import { Search, Bell, ShoppingCart, User, Menu, Store as StoreIcon } from "lucide-react";
 import { useCartCount } from "@/lib/cart";
+import { useStoreSession } from "@/lib/store-session";
+
 
 export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
   const { count, hydrated } = useCartCount();
