@@ -14,7 +14,7 @@ import {
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { useStoreSession, useStoreOrders, useStoreProducts } from "@/lib/store-session";
 
-export const Route = createFileRoute("/dashboard/")({
+export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
       { title: "Tableau de bord | T-Shop Vendeur" },
