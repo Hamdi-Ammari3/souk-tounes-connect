@@ -1,9 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { Search, Bell, ShoppingCart, User, Menu } from "lucide-react";
+import { Search, Bell, ShoppingCart, User, Menu, Store as StoreIcon } from "lucide-react";
 import { useCartCount } from "@/lib/cart";
+import { useStoreSession } from "@/lib/store-session";
 
-export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
+
+export function Header({ isLoggedIn }: { isLoggedIn?: boolean } = {}) {
   const { count, hydrated } = useCartCount();
+  const { session } = useStoreSession();
+  const hasStore = !!session;
+  const loggedIn = isLoggedIn ?? hasStore;
+
   return (
     <header className="sticky top-0 z-50 w-full bg-secondary text-secondary-foreground shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:gap-5">
@@ -34,13 +40,24 @@ export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
 
         {/* Actions */}
         <div className="flex items-center gap-1 md:gap-2">
-          {isLoggedIn ? (
-            <button
-              aria-label="Mon compte"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-semibold"
+          {loggedIn && session ? (
+            <Link
+              to="/dashboard"
+              aria-label="Tableau de bord de ma boutique"
+              title={session.name}
+              className="flex items-center gap-2 rounded-full bg-primary px-2 py-1.5 pr-3 text-primary-foreground transition-colors hover:bg-primary/90 md:pr-4"
             >
-              A
-            </button>
+              <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-white/20">
+                {session.logo ? (
+                  <img src={session.logo} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <StoreIcon className="h-4 w-4" />
+                )}
+              </span>
+              <span className="hidden text-xs font-semibold md:inline max-w-[120px] truncate">
+                {session.name}
+              </span>
+            </Link>
           ) : (
             <Link to="/auth" className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
               <User className="h-4 w-4" />
@@ -69,7 +86,7 @@ export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
             )}
           </Link>
 
-          {!isLoggedIn && (
+          {!loggedIn && (
             <Link
               to="/auth"
               aria-label="Connexion"
@@ -78,6 +95,7 @@ export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
               <User className="h-5 w-5" />
             </Link>
           )}
+
         </div>
       </div>
 

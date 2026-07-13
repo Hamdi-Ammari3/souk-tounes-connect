@@ -1,0 +1,192 @@
+import { useEffect, useState } from "react";
+
+export type StoreSession = {
+  name: string;
+  slug: string; // subdomain
+  logo: string | null;
+  phone: string;
+  hasWhatsapp: boolean;
+  description: string;
+  createdAt: number;
+  quotaTotal: number;
+  quotaUsed: number;
+};
+
+export type StoreProduct = {
+  id: string;
+  name: string;
+  price: number;
+  stock: number;
+  category: string;
+  status: "actif" | "brouillon" | "rupture";
+  sales: number;
+  createdAt: number;
+};
+
+export type StoreOrder = {
+  id: string;
+  customer: string;
+  city: string;
+  phone: string;
+  productName: string;
+  qty: number;
+  total: number;
+  status: "en-attente" | "confirmee" | "expediee" | "livree" | "annulee";
+  createdAt: number;
+};
+
+const STORAGE_KEY = "tshop_store_v1";
+const PRODUCTS_KEY = "tshop_store_products_v1";
+const ORDERS_KEY = "tshop_store_orders_v1";
+const EVENT = "tshop:store-changed";
+
+function readJSON<T>(key: string): T | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+function writeJSON(key: string, value: unknown) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(key, JSON.stringify(value));
+  window.dispatchEvent(new CustomEvent(EVENT));
+}
+
+function emit() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(EVENT));
+  }
+}
+
+export function getStoreSession(): StoreSession | null {
+  return readJSON<StoreSession>(STORAGE_KEY);
+}
+
+export function getStoreProducts(): StoreProduct[] {
+  return readJSON<StoreProduct[]>(PRODUCTS_KEY) ?? [];
+}
+
+export function getStoreOrders(): StoreOrder[] {
+  return readJSON<StoreOrder[]>(ORDERS_KEY) ?? [];
+}
+
+const seedProductNames = [
+  { n: "T-shirt coton premium", c: "Mode", p: 39 },
+  { n: "Casque bluetooth pro", c: "Électronique", p: 149 },
+  { n: "Sac à main cuir", c: "Mode", p: 189 },
+  { n: "Lampe LED design", c: "Maison & Cuisine", p: 79 },
+  { n: "Coque iPhone 15", c: "Téléphones", p: 29 },
+  { n: "Montre connectée", c: "Électronique", p: 249 },
+];
+
+const seedOrders = [
+  { c: "Ahmed Ben Ali", city: "Tunis", p: "Casque bluetooth pro", q: 1, t: 149, s: "en-attente" as const, ago: 1 },
+  { c: "Sarra Trabelsi", city: "Sfax", p: "Sac à main cuir", q: 1, t: 189, s: "confirmee" as const, ago: 3 },
+  { c: "Mohamed Khalil", city: "Sousse", p: "T-shirt coton premium", q: 2, t: 78, s: "expediee" as const, ago: 6 },
+  { c: "Nadia Jelassi", city: "Ariana", p: "Montre connectée", q: 1, t: 249, s: "livree" as const, ago: 12 },
+  { c: "Yassine Ouertani", city: "Nabeul", p: "Lampe LED design", q: 2, t: 158, s: "livree" as const, ago: 18 },
+  { c: "Fatma Bouzid", city: "Bizerte", p: "Coque iPhone 15", q: 3, t: 87, s: "livree" as const, ago: 25 },
+  { c: "Karim Salhi", city: "Monastir", p: "Casque bluetooth pro", q: 1, t: 149, s: "annulee" as const, ago: 32 },
+];
+
+export function createStoreSession(input: Omit<StoreSession, "createdAt" | "quotaTotal" | "quotaUsed">) {
+  const session: StoreSession = {
+    ...input,
+    createdAt: Date.now(),
+    quotaTotal: 20,
+    quotaUsed: 3, // 3 orders already used (from seed livree/expediee/confirmee excluding en-attente/annulee)
+  };
+  writeJSON(STORAGE_KEY, session);
+
+  // Seed products
+  const products: StoreProduct[] = seedProductNames.map((sp, i) => ({
+    id: `p-${i + 1}`,
+    name: sp.n,
+    price: sp.p,
+    stock: 10 + i * 3,
+    category: sp.c,
+    status: i === 5 ? "brouillon" : "actif",
+    sales: [12, 8, 5, 3, 15, 0][i],
+    createdAt: Date.now() - (i + 1) * 86400000,
+  }));
+  writeJSON(PRODUCTS_KEY, products);
+
+  // Seed orders
+  const orders: StoreOrder[] = seedOrders.map((o, i) => ({
+    id: `#TS-${1000 + i}`,
+    customer: o.c,
+    city: o.city,
+    phone: `+216 2${i} ${100 + i} ${200 + i}`,
+    productName: o.p,
+    qty: o.q,
+    total: o.t,
+    status: o.s,
+    createdAt: Date.now() - o.ago * 3600000,
+  }));
+  writeJSON(ORDERS_KEY, orders);
+
+  emit();
+  return session;
+}
+
+export function updateStoreSession(patch: Partial<StoreSession>) {
+  const cur = getStoreSession();
+  if (!cur) return;
+  writeJSON(STORAGE_KEY, { ...cur, ...patch });
+}
+
+export function signOutStore() {
+  if (typeof window === "undefined") return;
+  window.localStorage.removeItem(STORAGE_KEY);
+  window.localStorage.removeItem(PRODUCTS_KEY);
+  window.localStorage.removeItem(ORDERS_KEY);
+  emit();
+}
+
+export function useStoreSession() {
+  const [session, setSession] = useState<StoreSession | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setSession(getStoreSession());
+    setHydrated(true);
+    const onChange = () => setSession(getStoreSession());
+    window.addEventListener(EVENT, onChange);
+    window.addEventListener("storage", onChange);
+    return () => {
+      window.removeEventListener(EVENT, onChange);
+      window.removeEventListener("storage", onChange);
+    };
+  }, []);
+  return { session, hydrated };
+}
+
+export function useStoreProducts() {
+  const [products, setProducts] = useState<StoreProduct[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setProducts(getStoreProducts());
+    setHydrated(true);
+    const onChange = () => setProducts(getStoreProducts());
+    window.addEventListener(EVENT, onChange);
+    return () => window.removeEventListener(EVENT, onChange);
+  }, []);
+  return { products, hydrated };
+}
+
+export function useStoreOrders() {
+  const [orders, setOrders] = useState<StoreOrder[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setOrders(getStoreOrders());
+    setHydrated(true);
+    const onChange = () => setOrders(getStoreOrders());
+    window.addEventListener(EVENT, onChange);
+    return () => window.removeEventListener(EVENT, onChange);
+  }, []);
+  return { orders, hydrated };
+}
