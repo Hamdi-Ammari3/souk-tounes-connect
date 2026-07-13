@@ -4,8 +4,12 @@ import { useCartCount } from "@/lib/cart";
 import { useStoreSession } from "@/lib/store-session";
 
 
-export function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
+export function Header({ isLoggedIn }: { isLoggedIn?: boolean } = {}) {
   const { count, hydrated } = useCartCount();
+  const { session } = useStoreSession();
+  const hasStore = !!session;
+  const loggedIn = isLoggedIn ?? hasStore;
+
   return (
     <header className="sticky top-0 z-50 w-full bg-secondary text-secondary-foreground shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:gap-5">
