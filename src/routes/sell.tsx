@@ -127,9 +127,18 @@ function SellPage() {
   const handleVerify = (e: React.FormEvent) => {
     e.preventDefault();
     if (!otpFilled) return;
+    createStoreSession({
+      name: storeName.trim(),
+      slug,
+      logo,
+      phone: phone.trim(),
+      hasWhatsapp,
+      description: description.trim(),
+    });
     setDone(true);
-    setTimeout(() => navigate({ to: "/" }), 2200);
+    setTimeout(() => navigate({ to: "/dashboard" }), 2000);
   };
+
 
   const previewProducts = useMemo(
     () => [
