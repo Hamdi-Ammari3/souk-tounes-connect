@@ -170,6 +170,8 @@ export function createStoreSession(input: Omit<StoreSession, "createdAt" | "quot
     status: i === 5 ? "brouillon" : "actif",
     sales: [12, 8, 5, 3, 15, 0][i],
     createdAt: Date.now() - (i + 1) * 86400000,
+    variants: sp.variants?.map((v, j) => ({ id: `p-${i + 1}-v${j + 1}`, ...v })),
+    lots: sp.lots?.map((l, j) => ({ id: `p-${i + 1}-l${j + 1}`, ...l })),
   }));
   writeJSON(PRODUCTS_KEY, products);
 
