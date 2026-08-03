@@ -12,6 +12,21 @@ export type StoreSession = {
   quotaUsed: number;
 };
 
+export type StoreVariant = {
+  id: string;
+  label: string; // ex: "Couleur : Noir / Taille : M"
+  price: number;
+  stock: number;
+};
+
+export type StoreLot = {
+  id: string;
+  label: string; // ex: "Lot de 3"
+  qty: number;
+  price: number;
+  stock: number;
+};
+
 export type StoreProduct = {
   id: string;
   name: string;
@@ -21,6 +36,8 @@ export type StoreProduct = {
   status: "actif" | "brouillon" | "rupture";
   sales: number;
   createdAt: number;
+  variants?: StoreVariant[];
+  lots?: StoreLot[];
 };
 
 export type StoreOrder = {
