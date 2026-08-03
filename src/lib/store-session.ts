@@ -12,6 +12,21 @@ export type StoreSession = {
   quotaUsed: number;
 };
 
+export type StoreVariant = {
+  id: string;
+  label: string; // ex: "Couleur : Noir / Taille : M"
+  price: number;
+  stock: number;
+};
+
+export type StoreLot = {
+  id: string;
+  label: string; // ex: "Lot de 3"
+  qty: number;
+  price: number;
+  stock: number;
+};
+
 export type StoreProduct = {
   id: string;
   name: string;
@@ -21,6 +36,8 @@ export type StoreProduct = {
   status: "actif" | "brouillon" | "rupture";
   sales: number;
   createdAt: number;
+  variants?: StoreVariant[];
+  lots?: StoreLot[];
 };
 
 export type StoreOrder = {
@@ -75,12 +92,52 @@ export function getStoreOrders(): StoreOrder[] {
   return readJSON<StoreOrder[]>(ORDERS_KEY) ?? [];
 }
 
-const seedProductNames = [
-  { n: "T-shirt coton premium", c: "Mode", p: 39 },
-  { n: "Casque bluetooth pro", c: "Électronique", p: 149 },
-  { n: "Sac à main cuir", c: "Mode", p: 189 },
+type SeedProduct = {
+  n: string;
+  c: string;
+  p: number;
+  variants?: { label: string; price: number; stock: number }[];
+  lots?: { label: string; qty: number; price: number; stock: number }[];
+};
+
+const seedProductNames: SeedProduct[] = [
+  {
+    n: "T-shirt coton premium",
+    c: "Mode",
+    p: 39,
+    variants: [
+      { label: "Couleur : Noir / Taille : M", price: 39, stock: 8 },
+      { label: "Couleur : Noir / Taille : L", price: 39, stock: 5 },
+      { label: "Couleur : Blanc / Taille : M", price: 42, stock: 0 },
+    ],
+    lots: [
+      { label: "Lot de 3", qty: 3, price: 105, stock: 6 },
+      { label: "Lot de 5", qty: 5, price: 165, stock: 3 },
+    ],
+  },
+  {
+    n: "Casque bluetooth pro",
+    c: "Électronique",
+    p: 149,
+    variants: [
+      { label: "Couleur : Noir", price: 149, stock: 9 },
+      { label: "Couleur : Bleu", price: 155, stock: 4 },
+    ],
+  },
+  { n: "Sac à main cuir", c: "Mode", p: 189, variants: [
+      { label: "Couleur : Camel", price: 189, stock: 6 },
+      { label: "Couleur : Noir", price: 189, stock: 10 },
+    ] },
   { n: "Lampe LED design", c: "Maison & Cuisine", p: 79 },
-  { n: "Coque iPhone 15", c: "Téléphones", p: 29 },
+  {
+    n: "Coque iPhone 15",
+    c: "Téléphones",
+    p: 29,
+    lots: [
+      { label: "Lot de 2", qty: 2, price: 52, stock: 14 },
+      { label: "Lot de 4", qty: 4, price: 96, stock: 7 },
+    ],
+  },
   { n: "Montre connectée", c: "Électronique", p: 249 },
 ];
 
@@ -113,6 +170,8 @@ export function createStoreSession(input: Omit<StoreSession, "createdAt" | "quot
     status: i === 5 ? "brouillon" : "actif",
     sales: [12, 8, 5, 3, 15, 0][i],
     createdAt: Date.now() - (i + 1) * 86400000,
+    variants: sp.variants?.map((v, j) => ({ id: `p-${i + 1}-v${j + 1}`, ...v })),
+    lots: sp.lots?.map((l, j) => ({ id: `p-${i + 1}-l${j + 1}`, ...l })),
   }));
   writeJSON(PRODUCTS_KEY, products);
 
@@ -138,6 +197,18 @@ export function updateStoreSession(patch: Partial<StoreSession>) {
   const cur = getStoreSession();
   if (!cur) return;
   writeJSON(STORAGE_KEY, { ...cur, ...patch });
+}
+
+export function updateStoreProduct(id: string, patch: Partial<StoreProduct>) {
+  const products = getStoreProducts().map((p) => (p.id === id ? { ...p, ...patch } : p));
+  writeJSON(PRODUCTS_KEY, products);
+}
+
+export function deleteStoreProduct(id: string) {
+  writeJSON(
+    PRODUCTS_KEY,
+    getStoreProducts().filter((p) => p.id !== id),
+  );
 }
 
 export function signOutStore() {
