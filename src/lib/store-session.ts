@@ -92,12 +92,52 @@ export function getStoreOrders(): StoreOrder[] {
   return readJSON<StoreOrder[]>(ORDERS_KEY) ?? [];
 }
 
-const seedProductNames = [
-  { n: "T-shirt coton premium", c: "Mode", p: 39 },
-  { n: "Casque bluetooth pro", c: "Électronique", p: 149 },
-  { n: "Sac à main cuir", c: "Mode", p: 189 },
+type SeedProduct = {
+  n: string;
+  c: string;
+  p: number;
+  variants?: { label: string; price: number; stock: number }[];
+  lots?: { label: string; qty: number; price: number; stock: number }[];
+};
+
+const seedProductNames: SeedProduct[] = [
+  {
+    n: "T-shirt coton premium",
+    c: "Mode",
+    p: 39,
+    variants: [
+      { label: "Couleur : Noir / Taille : M", price: 39, stock: 8 },
+      { label: "Couleur : Noir / Taille : L", price: 39, stock: 5 },
+      { label: "Couleur : Blanc / Taille : M", price: 42, stock: 0 },
+    ],
+    lots: [
+      { label: "Lot de 3", qty: 3, price: 105, stock: 6 },
+      { label: "Lot de 5", qty: 5, price: 165, stock: 3 },
+    ],
+  },
+  {
+    n: "Casque bluetooth pro",
+    c: "Électronique",
+    p: 149,
+    variants: [
+      { label: "Couleur : Noir", price: 149, stock: 9 },
+      { label: "Couleur : Bleu", price: 155, stock: 4 },
+    ],
+  },
+  { n: "Sac à main cuir", c: "Mode", p: 189, variants: [
+      { label: "Couleur : Camel", price: 189, stock: 6 },
+      { label: "Couleur : Noir", price: 189, stock: 10 },
+    ] },
   { n: "Lampe LED design", c: "Maison & Cuisine", p: 79 },
-  { n: "Coque iPhone 15", c: "Téléphones", p: 29 },
+  {
+    n: "Coque iPhone 15",
+    c: "Téléphones",
+    p: 29,
+    lots: [
+      { label: "Lot de 2", qty: 2, price: 52, stock: 14 },
+      { label: "Lot de 4", qty: 4, price: 96, stock: 7 },
+    ],
+  },
   { n: "Montre connectée", c: "Électronique", p: 249 },
 ];
 
