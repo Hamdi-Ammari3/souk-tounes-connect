@@ -199,6 +199,18 @@ export function updateStoreSession(patch: Partial<StoreSession>) {
   writeJSON(STORAGE_KEY, { ...cur, ...patch });
 }
 
+export function updateStoreProduct(id: string, patch: Partial<StoreProduct>) {
+  const products = getStoreProducts().map((p) => (p.id === id ? { ...p, ...patch } : p));
+  writeJSON(PRODUCTS_KEY, products);
+}
+
+export function deleteStoreProduct(id: string) {
+  writeJSON(
+    PRODUCTS_KEY,
+    getStoreProducts().filter((p) => p.id !== id),
+  );
+}
+
 export function signOutStore() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(STORAGE_KEY);
