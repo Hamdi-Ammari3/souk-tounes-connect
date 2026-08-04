@@ -10,6 +10,7 @@ import {
   Globe,
   ExternalLink,
   Zap,
+  Truck,
 } from "lucide-react";
 import { useStoreSession, signOutStore } from "@/lib/store-session";
 
@@ -17,6 +18,7 @@ const navItems = [
   { to: "/dashboard", label: "Vue d'ensemble", icon: LayoutDashboard, exact: true },
   { to: "/dashboard/products", label: "Produits", icon: Package, exact: false },
   { to: "/dashboard/orders", label: "Commandes", icon: ShoppingBag, exact: false },
+  { to: "/dashboard/shipping", label: "Livraison", icon: Truck, exact: false },
   { to: "/dashboard/settings", label: "Paramètres", icon: Settings, exact: false },
 ];
 
