@@ -50,11 +50,48 @@ export type StoreOrder = {
   total: number;
   status: "en-attente" | "confirmee" | "expediee" | "livree" | "annulee";
   createdAt: number;
+  carrierId?: string;
+  carrierName?: string;
+  tracking?: string;
+  shippedAt?: number;
 };
+
+export type CarrierAuthType = "credentials" | "apikey";
+
+export type ShippingCarrier = {
+  id: string;
+  providerId: string;
+  name: string;
+  authType: CarrierAuthType;
+  username?: string;
+  maskedSecret: string;
+  fee: number;
+  delay: string;
+  connectedAt: number;
+  active: boolean;
+};
+
+export const carrierProviders: {
+  id: string;
+  name: string;
+  authType: CarrierAuthType;
+  fee: number;
+  delay: string;
+  color: string;
+  desc: string;
+}[] = [
+  { id: "aramex", name: "Aramex Tunisie", authType: "credentials", fee: 8, delay: "24–48 h", color: "#c8102e", desc: "Couverture nationale, retour gratuit" },
+  { id: "first-delivery", name: "First Delivery", authType: "credentials", fee: 7, delay: "24–72 h", color: "#005bfd", desc: "Paiement à la livraison (COD)" },
+  { id: "fparcel", name: "FParcel", authType: "apikey", fee: 6.5, delay: "48 h", color: "#f59e0b", desc: "API moderne, suivi temps réel" },
+  { id: "rapid-poste", name: "Rapid-Poste", authType: "credentials", fee: 6, delay: "48–72 h", color: "#0f766e", desc: "Réseau La Poste Tunisienne" },
+  { id: "beecolis", name: "Beecolis", authType: "apikey", fee: 7.5, delay: "24 h", color: "#7c3aed", desc: "Livraison express Grand Tunis" },
+  { id: "colissimo-tn", name: "Colis Express TN", authType: "apikey", fee: 9, delay: "24 h", color: "#111827", desc: "Express premium avec assurance" },
+];
 
 const STORAGE_KEY = "tshop_store_v1";
 const PRODUCTS_KEY = "tshop_store_products_v1";
 const ORDERS_KEY = "tshop_store_orders_v1";
+const CARRIERS_KEY = "tshop_store_carriers_v1";
 const EVENT = "tshop:store-changed";
 
 function readJSON<T>(key: string): T | null {
