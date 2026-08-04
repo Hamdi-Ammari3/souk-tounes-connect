@@ -248,12 +248,99 @@ export function deleteStoreProduct(id: string) {
   );
 }
 
+export function getShippingCarriers(): ShippingCarrier[] {
+  return readJSON<ShippingCarrier[]>(CARRIERS_KEY) ?? [];
+}
+
+export function connectShippingCarrier(input: {
+  providerId: string;
+  username?: string;
+  secret: string;
+}): ShippingCarrier | null {
+  const provider = carrierProviders.find((p) => p.id === input.providerId);
+  if (!provider) return null;
+  const secret = input.secret.trim();
+  const carrier: ShippingCarrier = {
+    id: `c-${provider.id}-${Date.now()}`,
+    providerId: provider.id,
+    name: provider.name,
+    authType: provider.authType,
+    username: input.username?.trim() || undefined,
+    maskedSecret: secret.length > 4 ? `${"•".repeat(Math.min(10, secret.length - 4))}${secret.slice(-4)}` : "••••",
+    fee: provider.fee,
+    delay: provider.delay,
+    connectedAt: Date.now(),
+    active: true,
+  };
+  writeJSON(CARRIERS_KEY, [...getShippingCarriers(), carrier]);
+  return carrier;
+}
+
+export function updateShippingCarrier(id: string, patch: Partial<ShippingCarrier>) {
+  writeJSON(
+    CARRIERS_KEY,
+    getShippingCarriers().map((c) => (c.id === id ? { ...c, ...patch } : c)),
+  );
+}
+
+export function disconnectShippingCarrier(id: string) {
+  writeJSON(
+    CARRIERS_KEY,
+    getShippingCarriers().filter((c) => c.id !== id),
+  );
+}
+
+export function updateStoreOrder(id: string, patch: Partial<StoreOrder>) {
+  writeJSON(
+    ORDERS_KEY,
+    getStoreOrders().map((o) => (o.id === id ? { ...o, ...patch } : o)),
+  );
+}
+
+export function setOrderStatus(id: string, status: StoreOrder["status"]) {
+  updateStoreOrder(id, { status });
+}
+
+/** Mock: hand an order over to a connected carrier. */
+export function dispatchOrderToCarrier(orderIds: string[], carrierId: string) {
+  const carrier = getShippingCarriers().find((c) => c.id === carrierId);
+  if (!carrier) return;
+  const set = new Set(orderIds);
+  const orders = getStoreOrders().map((o) =>
+    set.has(o.id)
+      ? {
+          ...o,
+          status: "expediee" as const,
+          carrierId: carrier.id,
+          carrierName: carrier.name,
+          tracking: `${carrier.providerId.slice(0, 3).toUpperCase()}-${Math.floor(100000 + Math.random() * 899999)}`,
+          shippedAt: Date.now(),
+        }
+      : o,
+  );
+  writeJSON(ORDERS_KEY, orders);
+}
+
 export function signOutStore() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(STORAGE_KEY);
   window.localStorage.removeItem(PRODUCTS_KEY);
   window.localStorage.removeItem(ORDERS_KEY);
+  window.localStorage.removeItem(CARRIERS_KEY);
   emit();
+}
+
+export function useShippingCarriers() {
+  const [carriers, setCarriers] = useState<ShippingCarrier[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setCarriers(getShippingCarriers());
+    setHydrated(true);
+    const onChange = () => setCarriers(getShippingCarriers());
+    window.addEventListener(EVENT, onChange);
+    return () => window.removeEventListener(EVENT, onChange);
+  }, []);
+  return { carriers, hydrated };
 }
 
 export function useStoreSession() {
