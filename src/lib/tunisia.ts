@@ -1,0 +1,28 @@
+export const GOUVERNORATS: Record<string, string[]> = {
+  Tunis: ["Bab Bhar", "Bab Souika", "Carthage", "La Marsa", "Le Bardo", "El Menzah"],
+  Ariana: ["Ariana Ville", "Raoued", "Sidi Thabet", "La Soukra", "Ettadhamen"],
+  "Ben Arous": ["Ben Arous", "El Mourouj", "Hammam Lif", "Radès", "Mégrine"],
+  Manouba: ["Manouba", "Den Den", "Douar Hicher", "Oued Ellil", "Tebourba"],
+  Nabeul: ["Nabeul", "Hammamet", "Kelibia", "Menzel Temime", "Korba"],
+  Zaghouan: ["Zaghouan", "Zriba", "Bir Mcherga", "El Fahs", "Nadhour"],
+  Bizerte: ["Bizerte Nord", "Bizerte Sud", "Menzel Bourguiba", "Mateur", "Ras Jebel"],
+  Béja: ["Béja Nord", "Béja Sud", "Testour", "Medjez el-Bab", "Nefza"],
+  Jendouba: ["Jendouba", "Tabarka", "Aïn Draham", "Fernana", "Bou Salem"],
+  "Le Kef": ["Le Kef Est", "Le Kef Ouest", "Dahmani", "Tajerouine"],
+  Siliana: ["Siliana Nord", "Siliana Sud", "Bou Arada", "Gaâfour", "Makthar"],
+  Sousse: ["Sousse Médina", "Sousse Jawhara", "Hammam Sousse", "Kalaâ Kebira", "Msaken"],
+  Monastir: ["Monastir", "Ksar Hellal", "Moknine", "Jemmal", "Sahline"],
+  Mahdia: ["Mahdia", "Bou Merdes", "Ksour Essef", "Chebba", "El Jem"],
+  Sfax: ["Sfax Ville", "Sfax Sud", "Sakiet Ezzit", "Thyna", "Sfax Ouest"],
+  Kairouan: ["Kairouan Nord", "Kairouan Sud", "Chebika", "Sbikha", "Haffouz"],
+  Kasserine: ["Kasserine Nord", "Kasserine Sud", "Sbeitla", "Fériana", "Thala"],
+  "Sidi Bouzid": ["Sidi Bouzid Est", "Sidi Bouzid Ouest", "Regueb", "Bir El Hafey"],
+  Gabès: ["Gabès Médina", "Gabès Sud", "Mareth", "Matmata", "El Hamma"],
+  Médenine: ["Médenine Nord", "Médenine Sud", "Ben Guerdane", "Djerba Houmt Souk", "Zarzis"],
+  Tataouine: ["Tataouine Nord", "Tataouine Sud", "Ghomrassen", "Remada"],
+  Gafsa: ["Gafsa Nord", "Gafsa Sud", "Métlaoui", "Redeyef", "Moularès"],
+  Tozeur: ["Tozeur", "Nefta", "Degache", "Hazoua", "Tameghza"],
+  Kébili: ["Kébili Nord", "Kébili Sud", "Douz Nord", "Douz Sud", "Souk Lahad"],
+};
+
+export const GOV_LIST = Object.keys(GOUVERNORATS);
