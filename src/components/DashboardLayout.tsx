@@ -85,16 +85,15 @@ export function DashboardLayout({ children, title, subtitle, actions }: {
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold text-secondary">{session.name}</p>
-              <a
-                href={`https://${domain}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/shop/$slug"
+                params={{ slug: session.slug }}
                 className="flex items-center gap-1 truncate text-[11px] text-neutral-500 hover:text-primary"
               >
                 <Globe className="h-3 w-3 shrink-0" />
                 <span className="truncate">{domain}</span>
                 <ExternalLink className="h-2.5 w-2.5 shrink-0" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -170,16 +169,15 @@ export function DashboardLayout({ children, title, subtitle, actions }: {
               )}
             </div>
             {actions}
-            <a
-              href={`https://${domain}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/shop/$slug"
+              params={{ slug: session.slug }}
               className="hidden items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-secondary transition-colors hover:border-primary hover:text-primary md:inline-flex"
             >
               <StoreIcon className="h-3.5 w-3.5" />
               Voir ma boutique
               <ExternalLink className="h-3 w-3" />
-            </a>
+            </Link>
           </div>
 
           {/* Mobile nav */}
