@@ -24,10 +24,34 @@ import { sellerSlug } from "@/lib/categories";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Mon panier — T-Shop" },
-      { name: "description", content: "Consultez et validez les articles de votre panier T-Shop." },
-      { name: "robots", content: "noindex" },
-    ],
+      {
+            "title": "Mon panier — T-Shop"
+      },
+      {
+            "name": "description",
+            "content": "Consultez les produits et le total de votre panier T-Shop."
+      },
+      {
+            "property": "og:title",
+            "content": "Mon panier — T-Shop"
+      },
+      {
+            "property": "og:description",
+            "content": "Consultez les produits et le total de votre panier T-Shop."
+      },
+      {
+            "property": "og:type",
+            "content": "website"
+      },
+      {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+      },
+      {
+            "name": "robots",
+            "content": "noindex"
+      }
+],
   }),
   component: CartPage,
 });

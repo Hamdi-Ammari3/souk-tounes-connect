@@ -24,9 +24,34 @@ import { categories } from "@/lib/categories";
 export const Route = createFileRoute("/dashboard/products")({
   head: () => ({
     meta: [
-      { title: "Produits | T-Shop Vendeur" },
-      { name: "robots", content: "noindex" },
-    ],
+      {
+            "title": "Produits — T-Shop Vendeur"
+      },
+      {
+            "name": "description",
+            "content": "Gérez les produits, les variantes et les stocks de votre boutique T-Shop."
+      },
+      {
+            "property": "og:title",
+            "content": "Produits — T-Shop Vendeur"
+      },
+      {
+            "property": "og:description",
+            "content": "Gérez les produits, les variantes et les stocks de votre boutique T-Shop."
+      },
+      {
+            "property": "og:type",
+            "content": "website"
+      },
+      {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+      },
+      {
+            "name": "robots",
+            "content": "noindex"
+      }
+],
   }),
   component: ProductsPage,
 });

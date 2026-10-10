@@ -1,4 +1,4 @@
 # Homepage refresh
-- [ ] Balance homepage with curated product selections and category discovery.
-- [ ] Verify product navigation, cart actions, and layout.
-- [ ] Apply required package update and check preview.
+- [x] Balance homepage with curated product selections and category discovery.
+- [x] Verify product navigation, cart actions, and layout.
+- [x] Apply required package update and check preview.

@@ -29,9 +29,34 @@ import {
 export const Route = createFileRoute("/dashboard/shipping")({
   head: () => ({
     meta: [
-      { title: "Livraison | T-Shop Vendeur" },
-      { name: "robots", content: "noindex" },
-    ],
+      {
+            "title": "Livraison — T-Shop Vendeur"
+      },
+      {
+            "name": "description",
+            "content": "Gérez les transporteurs et les expéditions de votre boutique T-Shop."
+      },
+      {
+            "property": "og:title",
+            "content": "Livraison — T-Shop Vendeur"
+      },
+      {
+            "property": "og:description",
+            "content": "Gérez les transporteurs et les expéditions de votre boutique T-Shop."
+      },
+      {
+            "property": "og:type",
+            "content": "website"
+      },
+      {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+      },
+      {
+            "name": "robots",
+            "content": "noindex"
+      }
+],
   }),
   component: ShippingPage,
 });

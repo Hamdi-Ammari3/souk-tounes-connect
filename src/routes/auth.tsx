@@ -17,14 +17,34 @@ import { Footer } from "@/components/Footer";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Connexion — T-Shop" },
       {
-        name: "description",
-        content:
-          "Connectez-vous à T-Shop avec votre numéro de téléphone tunisien et un code de vérification par SMS.",
+            "title": "Connexion — T-Shop"
       },
-      { name: "robots", content: "noindex" },
-    ],
+      {
+            "name": "description",
+            "content": "Connectez-vous à T-Shop avec votre numéro de téléphone et un code de vérification."
+      },
+      {
+            "property": "og:title",
+            "content": "Connexion — T-Shop"
+      },
+      {
+            "property": "og:description",
+            "content": "Connectez-vous à T-Shop avec votre numéro de téléphone et un code de vérification."
+      },
+      {
+            "property": "og:type",
+            "content": "website"
+      },
+      {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+      },
+      {
+            "name": "robots",
+            "content": "noindex"
+      }
+],
   }),
   component: AuthPage,
 });

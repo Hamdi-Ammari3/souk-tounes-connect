@@ -18,9 +18,34 @@ import { useNavigate } from "@tanstack/react-router";
 export const Route = createFileRoute("/dashboard/settings")({
   head: () => ({
     meta: [
-      { title: "Paramètres | T-Shop Vendeur" },
-      { name: "robots", content: "noindex" },
-    ],
+      {
+            "title": "Paramètres — T-Shop Vendeur"
+      },
+      {
+            "name": "description",
+            "content": "Modifiez les informations et les coordonnées de votre boutique T-Shop."
+      },
+      {
+            "property": "og:title",
+            "content": "Paramètres — T-Shop Vendeur"
+      },
+      {
+            "property": "og:description",
+            "content": "Modifiez les informations et les coordonnées de votre boutique T-Shop."
+      },
+      {
+            "property": "og:type",
+            "content": "website"
+      },
+      {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+      },
+      {
+            "name": "robots",
+            "content": "noindex"
+      }
+],
   }),
   component: SettingsPage,
 });
