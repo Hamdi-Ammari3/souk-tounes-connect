@@ -2,6 +2,7 @@ import { Star, ShoppingCart } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { addToCart } from "@/lib/cart";
 import { sellerSlug, type Product } from "@/lib/categories";
+import { Button } from "@/components/ui/button";
 
 
 const tiles = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
@@ -16,7 +17,8 @@ function formatCount(n: number) {
 }
 
 export function ProductCard({ product, index }: { product: Product; index: number }) {
-  const tile = tiles[index % 4];
+  const imageIndex = Number(product.id.slice(product.id.lastIndexOf("-") + 1));
+  const tileIndex = Number.isFinite(imageIndex) ? imageIndex % 4 : index % 4;
   const discount =
     product.oldPrice && product.oldPrice > product.price
       ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
@@ -28,7 +30,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
   const pid = product.id.slice(lastDash + 1);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-black/5 transition-all hover:shadow-lg hover:ring-primary/20">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg bg-card ring-1 ring-border transition-all hover:shadow-md hover:ring-primary/20">
       <Link
         to="/product/$slug/$id"
         params={{ slug, id: pid }}
@@ -38,8 +40,8 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           src={product.image}
           alt={product.name}
           loading="lazy"
-          className="absolute inset-0 h-[200%] w-[200%] max-w-none object-cover transition-transform duration-500 group-hover:scale-105"
-          style={{ objectPosition: tile }}
+          className="absolute h-[200%] w-[200%] max-w-none object-cover transition-transform duration-500 motion-reduce:transition-none"
+          style={{ left: tileIndex % 2 === 0 ? "0%" : "-100%", top: tileIndex < 2 ? "0%" : "-100%" }}
         />
         {product.badge && (
           <span className="absolute left-2 top-2 rounded-md bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground shadow-sm">
@@ -47,7 +49,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           </span>
         )}
         {discount > 0 && (
-          <span className="absolute right-2 top-2 rounded-md bg-black px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
+          <span className="absolute right-2 top-2 rounded-md bg-secondary px-2 py-0.5 text-[11px] font-bold text-secondary-foreground shadow-sm">
             -{discount}%
           </span>
         )}
@@ -85,7 +87,8 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
               </div>
             )}
           </div>
-          <button
+          <Button
+            size="icon"
             aria-label="Ajouter au panier"
             onClick={(e) => {
               e.preventDefault();
@@ -95,7 +98,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-transform hover:scale-105 hover:bg-primary/90"
           >
             <ShoppingCart className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
 
         <p className="mt-2 truncate text-[11px] text-muted-foreground">

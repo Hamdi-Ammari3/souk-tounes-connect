@@ -33,6 +33,8 @@ export const Route = createFileRoute("/sell")({
         content:
           "Créez votre boutique en ligne sur T-Shop en quelques minutes et vendez vos produits partout en Tunisie. Sans frais fixes, sans engagement.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "Devenir vendeur — T-Shop" },
       {
         property: "og:description",

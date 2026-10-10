@@ -46,14 +46,15 @@ export const Route = createFileRoute("/product/$slug/$id")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:image", content: product.image },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
   component: ProductPage,
   notFoundComponent: ProductNotFound,
   errorComponent: ({ error }) => (
-    <div className="p-8 text-center text-sm text-muted-foreground">{error.message}</div>
+    <div className="p-8 text-center text-sm text-muted-foreground">{error instanceof Error ? error.message : "Une erreur est survenue."}</div>
   ),
 });
 

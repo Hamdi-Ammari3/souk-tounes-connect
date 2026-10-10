@@ -22,14 +22,34 @@ import { useCartLines, clearCart } from "@/lib/cart";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Finaliser ma commande — T-Shop" },
       {
-        name: "description",
-        content:
-          "Renseignez vos informations de livraison et confirmez votre commande T-Shop en toute sécurité.",
+            "title": "Finaliser ma commande — T-Shop"
       },
-      { name: "robots", content: "noindex" },
-    ],
+      {
+            "name": "description",
+            "content": "Renseignez votre adresse de livraison et confirmez votre commande T-Shop."
+      },
+      {
+            "property": "og:title",
+            "content": "Finaliser ma commande — T-Shop"
+      },
+      {
+            "property": "og:description",
+            "content": "Renseignez votre adresse de livraison et confirmez votre commande T-Shop."
+      },
+      {
+            "property": "og:type",
+            "content": "website"
+      },
+      {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+      },
+      {
+            "name": "robots",
+            "content": "noindex"
+      }
+],
   }),
   component: CheckoutPage,
 });

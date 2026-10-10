@@ -23,13 +23,15 @@ export const Route = createFileRoute("/category/$slug")({
         { name: "description", content: category.tagline },
         { property: "og:title", content: title },
         { property: "og:description", content: category.tagline },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
   component: CategoryPage,
   notFoundComponent: CategoryNotFound,
   errorComponent: ({ error }) => (
-    <div className="p-8 text-center text-sm text-muted-foreground">{error.message}</div>
+    <div className="p-8 text-center text-sm text-muted-foreground">{error instanceof Error ? error.message : "Une erreur est survenue."}</div>
   ),
 });
 

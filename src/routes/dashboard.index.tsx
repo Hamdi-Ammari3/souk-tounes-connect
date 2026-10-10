@@ -17,9 +17,34 @@ import { useStoreSession, useStoreOrders, useStoreProducts } from "@/lib/store-s
 export const Route = createFileRoute("/dashboard/")({
   head: () => ({
     meta: [
-      { title: "Tableau de bord | T-Shop Vendeur" },
-      { name: "robots", content: "noindex" },
-    ],
+      {
+            "title": "Tableau de bord — T-Shop Vendeur"
+      },
+      {
+            "name": "description",
+            "content": "Retrouvez les statistiques et les informations de votre boutique T-Shop."
+      },
+      {
+            "property": "og:title",
+            "content": "Tableau de bord — T-Shop Vendeur"
+      },
+      {
+            "property": "og:description",
+            "content": "Retrouvez les statistiques et les informations de votre boutique T-Shop."
+      },
+      {
+            "property": "og:type",
+            "content": "website"
+      },
+      {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+      },
+      {
+            "name": "robots",
+            "content": "noindex"
+      }
+],
   }),
   component: DashboardHome,
 });

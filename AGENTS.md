@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Homepage merchandising uses bounded, horizontally scrollable product selections backed by the shared catalog and ProductCard so navigation and cart behavior stay consistent across the marketplace.

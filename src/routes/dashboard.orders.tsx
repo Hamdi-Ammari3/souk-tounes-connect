@@ -27,9 +27,34 @@ import {
 export const Route = createFileRoute("/dashboard/orders")({
   head: () => ({
     meta: [
-      { title: "Commandes | T-Shop Vendeur" },
-      { name: "robots", content: "noindex" },
-    ],
+      {
+            "title": "Commandes — T-Shop Vendeur"
+      },
+      {
+            "name": "description",
+            "content": "Consultez et gérez les commandes de votre boutique T-Shop."
+      },
+      {
+            "property": "og:title",
+            "content": "Commandes — T-Shop Vendeur"
+      },
+      {
+            "property": "og:description",
+            "content": "Consultez et gérez les commandes de votre boutique T-Shop."
+      },
+      {
+            "property": "og:type",
+            "content": "website"
+      },
+      {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+      },
+      {
+            "name": "robots",
+            "content": "noindex"
+      }
+],
   }),
   component: OrdersPage,
 });
